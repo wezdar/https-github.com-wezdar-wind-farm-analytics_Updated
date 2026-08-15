@@ -1,0 +1,596 @@
+/* ============================================================
+   Wind Turbine Analytics — "Control Room" design system
+   Dark, glassy, energy/wind theme. Structure & content unchanged;
+   this file only restyles the existing Dash layout.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Surfaces */
+  --bg: #070b16;
+  --bg-2: #0a1020;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --fg: #eaf1fb;
+  --fg-soft: rgba(234, 241, 251, 0.72);
+  --muted: #8394b0;
+
+  /* Accents (wind / sky / energy) */
+  --cyan: #38bdf8;
+  --blue: #3b82f6;
+  --sky: #60a5fa;
+  --amber: #f59e0b;
+  --green: #34d399;
+
+  --grad: linear-gradient(100deg, #3b82f6 0%, #38bdf8 60%, #7dd3fc 100%);
+  --grad-amber: linear-gradient(100deg, #f59e0b, #fbbf24);
+
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow: 0 24px 50px -24px rgba(2, 6, 16, 0.85);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, "SFMono-Regular", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient page glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 12% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(55% 45% at 100% 0%, rgba(59, 130, 246, 0.13), transparent 55%),
+    radial-gradient(60% 50% at 50% 110%, rgba(37, 99, 235, 0.10), transparent 60%);
+}
+
+/* ============================================================
+   Shell / layout
+   ============================================================ */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding-bottom: 56px;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: rgba(7, 11, 22, 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--grad);
+  box-shadow: 0 8px 22px -8px rgba(56, 189, 248, 0.6);
+  color: #04121a;
+}
+
+.brand-mark svg { width: 24px; height: 24px; display: block; }
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; }
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px) clamp(44px, 6vw, 72px);
+  margin-top: 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+/* Higgsfield-generated cinematic banner + slow Ken Burns animation */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: 0;
+  opacity: 0.5;
+  transform-origin: 60% 45%;
+  animation: heroKen 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes heroKen {
+  from { transform: scale(1.08) translate3d(0, 0, 0); }
+  to   { transform: scale(1.2) translate3d(-2.4%, -2%, 0); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 70% at 50% 30%, rgba(7, 11, 22, 0.15), rgba(7, 11, 22, 0.62)),
+    linear-gradient(180deg, rgba(7, 11, 22, 0.55) 0%, rgba(7, 11, 22, 0.30) 42%, rgba(7, 11, 22, 0.92) 100%);
+}
+/* subtle drifting glow for extra life */
+.hero-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(38% 40% at 30% 30%, rgba(56, 189, 248, 0.16), transparent 60%);
+  animation: heroDrift 26s ease-in-out infinite alternate;
+}
+@keyframes heroDrift {
+  from { transform: translate3d(-4%, -2%, 0); }
+  to   { transform: translate3d(8%, 6%, 0); }
+}
+.hero > .eyebrow,
+.hero > h1,
+.hero > .subtitle { position: relative; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg { animation: none; transform: scale(1.08); }
+  .hero-overlay::after { animation: none; }
+}
+
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.hero .eyebrow::before,
+.hero .eyebrow::after {
+  content: "";
+  width: 26px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+.hero .eyebrow::after { background: linear-gradient(90deg, var(--cyan), transparent); }
+
+.hero h1 {
+  margin: 0 auto 16px;
+  max-width: 16ch;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #a9c7f2 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .subtitle {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--fg-soft);
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   Toolbar / filters
+   ============================================================ */
+.toolbar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 30px auto 8px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.toolbar .field { display: flex; flex-direction: column; gap: 8px; }
+
+.toolbar label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status {
+  max-width: 1280px;
+  margin: 14px auto 4px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  color: var(--fg-soft);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* ============================================================
+   KPI cards
+   ============================================================ */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 20px auto;
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--grad);
+}
+.kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.kpi-card h3 {
+  margin: 6px 0 2px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.kpi-card .kpi-station {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.kpi-card .kpi-avg {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  letter-spacing: -0.02em;
+}
+
+.kpi-card p {
+  margin: 4px 0;
+  color: var(--fg-soft);
+  font-size: 0.9rem;
+}
+
+/* wind-energy block inside the KPI card */
+.kpi-card .kpi-energy {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Charts
+   ============================================================ */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 8px auto 0;
+}
+
+.chart-card {
+  padding: 8px 8px 4px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease);
+}
+.chart-card:hover { border-color: rgba(56, 189, 248, 0.28); }
+
+/* Charts that deserve full width */
+.chart-card.wide { grid-column: 1 / -1; }
+
+.chart-card .js-plotly-plot,
+.chart-card .plot-container { width: 100% !important; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.app-footer {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   Dash 4 dcc.Dropdown — dark theme overrides
+   (Dash 4 uses .dash-dropdown-* classes, NOT the old react-select .Select-*)
+   ============================================================ */
+.dash-dropdown {
+  background: rgba(10, 16, 32, 0.9) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--fg) !important;
+  min-height: 46px;
+  width: 100%;
+  padding: 0 12px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.dash-dropdown:hover { border-color: rgba(56, 189, 248, 0.5) !important; }
+.dash-dropdown:focus,
+.dash-dropdown:focus-visible,
+.dash-dropdown[data-state="open"] {
+  border-color: var(--cyan) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+  outline: none !important;
+}
+
+/* the value / placeholder text shown inside the trigger */
+.dash-dropdown-trigger,
+.dash-dropdown-value,
+.dash-dropdown-value-item { color: var(--fg) !important; }
+.dash-dropdown-value-count { color: var(--cyan) !important; font-weight: 600; }
+.dash-dropdown-placeholder { color: var(--muted) !important; }
+.dash-dropdown-trigger-icon,
+.dash-dropdown-caret-icon { color: var(--muted) !important; }
+
+/* dropdown popover + options list */
+.dash-dropdown-content,
+.dash-options-list,
+.dash-dropdown-options {
+  background: #0d1424 !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--fg) !important;
+}
+.dash-dropdown-search {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 9px !important;
+  color: var(--fg) !important;
+}
+.dash-dropdown-search-icon { color: var(--muted) !important; }
+.dash-options-list-option,
+.dash-dropdown-option,
+.dash-options-list-option-text { color: var(--fg-soft) !important; }
+.dash-options-list-option:hover,
+.dash-dropdown-option:hover {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border-radius: 9px;
+}
+.dash-options-list-option:hover .dash-options-list-option-text { color: var(--fg) !important; }
+.dash-options-list-option.selected,
+.dash-dropdown-option.selected {
+  background: rgba(56, 189, 248, 0.22) !important;
+  border-radius: 9px;
+}
+.dash-options-list-option.selected .dash-options-list-option-text { color: #fff !important; }
+.dash-options-list-option-checkbox { accent-color: var(--cyan) !important; }
+.dash-dropdown-action-button { color: var(--cyan) !important; }
+
+/* ============================================================
+   Dash 4 DatePickerRange — dark theme overrides
+   (Dash 4 uses .dash-datepicker-* classes)
+   ============================================================ */
+.dash-datepicker { width: 100%; }
+.dash-datepicker-input-wrapper {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  background: rgba(10, 16, 32, 0.9) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-sm) !important;
+  min-height: 46px;
+  padding: 0 12px !important;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.dash-datepicker-input-wrapper:hover { border-color: rgba(56, 189, 248, 0.5) !important; }
+.dash-datepicker-input-wrapper[data-state="open"],
+.dash-datepicker-input-wrapper:focus-within {
+  border-color: var(--cyan) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+}
+.dash-datepicker-input {
+  background: transparent !important;
+  color: var(--fg) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  border: none !important;
+  padding: 11px 2px !important;
+}
+.dash-datepicker-input::placeholder { color: var(--muted) !important; }
+.dash-datepicker-range-arrow { color: var(--muted) !important; }
+.dash-datepicker-caret-icon { color: var(--muted) !important; }
+
+/* ---- Calendar popover (Dash 4 datepicker): modern dark, cyan accent ---- */
+/* The default theme paints numbers & arrows purple (#7f4bc4) -> invisible on
+   dark. We override every accent to light / cyan for full legibility. */
+.dash-datepicker-content {
+  background: #0d1424 !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--fg) !important;
+  padding: 12px !important;
+}
+.dash-datepicker-calendar-wrapper,
+.dash-datepicker-calendar-container,
+.dash-datepicker-calendar,
+.dash-datepicker-month-sizer { background: transparent !important; color: var(--fg) !important; }
+
+/* Month title + prev/next controls */
+.dash-datepicker-controls,
+.dash-datepicker-calendar-month-header {
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+}
+/* Weekday letters row (Mo Tu We …) */
+.dash-datepicker-calendar-week {
+  color: var(--muted) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em;
+}
+
+/* Prev / next month arrows (were purple) */
+.dash-datepicker-month-nav {
+  color: var(--fg-soft) !important;
+  border-radius: 8px !important;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.dash-datepicker-month-nav:hover { background: rgba(56, 189, 248, 0.18) !important; color: #fff !important; }
+.dash-datepicker-month-nav svg { fill: currentColor !important; stroke: currentColor !important; }
+.dash-datepicker-caret-icon { color: var(--muted) !important; }
+
+/* Day cells — light numbers, rounded, cyan hover */
+.dash-datepicker-calendar-date-inside {
+  color: var(--fg-soft) !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.dash-datepicker-calendar-date-inside:hover {
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #fff !important;
+}
+/* in-current-month days -> full-strength text */
+.dash-datepicker-calendar-date-highlighted { color: var(--fg) !important; }
+/* selected endpoints / range -> cyan */
+.dash-datepicker-calendar-date-selected {
+  background: var(--cyan) !important;
+  color: #04121a !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+}
+/* padding / outside-month days -> dimmed */
+.dash-datepicker-calendar-padding { color: rgba(131, 148, 176, 0.4) !important; }
+
+::placeholder { color: var(--muted) !important; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .charts { grid-template-columns: 1fr; }
+  .chart-card.wide { grid-column: auto; }
+  .toolbar .field { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
