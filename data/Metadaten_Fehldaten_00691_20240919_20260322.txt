@@ -1,0 +1,7 @@
+Stations_ID;Stations_Name;Parameter;Von_Datum;Bis_Datum;Gesamt_Fehlwerte;Beschreibung;eor;                                                                                                              
+691;Bremen;F;19.09.2024;22.03.2026;1;Gesamt_Messzeitraum;eor;                                                                                                                                           
+691;Bremen;D;19.09.2024;22.03.2026;1;Gesamt_Messzeitraum;eor;                                                                                                                                           
+Stations_ID;Stations_Name;Parameter;Von_Datum;Bis_Datum;Anzahl_Fehlwerte;Beschreibung;eor;                                                                                                              
+691;Bremen;F;12.05.2025-11:00;12.05.2025-11:00;1;;eor;                                                                                                                                                  
+691;Bremen;D;12.05.2025-11:00;12.05.2025-11:00;1;;eor;                                                                                                                                                  
+generiert: 23.03.2026 --  Deutscher Wetterdienst  --                                                                                                                                                    
